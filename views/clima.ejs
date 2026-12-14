@@ -1,0 +1,53 @@
+<section class="tarjeta">
+  <p class="etiqueta">Antes de salir</p>
+  <h1><%= titulo %></h1>
+  <p class="descripcion">
+    Esta consulta muestra temperatura y viento de la ciudad. La disponibilidad de
+    la sala y la fecha de la reserva se consultan en la ficha de cada reserva.
+  </p>
+
+  <p class="acciones">
+    <a class="boton boton-secundario" href="/clima?localidad=tucuman">Tucumán</a>
+    <a class="boton boton-secundario" href="/clima?localidad=catamarca">Catamarca (SFV)</a>
+    <a class="boton boton-secundario" href="/clima?localidad=belen">Belén (Catamarca)</a>
+  </p>
+
+  <% if (clima.disponible) { %>
+    <dl class="detalle-lista">
+      <div>
+        <dt>Localidad</dt>
+        <dd><%= clima.localidad %></dd>
+      </div>
+      <div>
+        <dt>Hora del dato</dt>
+        <dd><%= clima.hora %></dd>
+      </div>
+      <div>
+        <dt>Temperatura</dt>
+        <dd><%= clima.temperaturaC %> °C</dd>
+      </div>
+      <div>
+        <dt>Viento</dt>
+        <dd><%= clima.vientoKmh %> km/h</dd>
+      </div>
+      <div>
+        <dt>Fuente</dt>
+        <dd>
+          <% if (clima.fuente === "ejemplo-local") { %>
+            Ejemplo local (dato ficticio, sin internet)
+          <% } else { %>
+            <%= clima.fuente %>
+          <% } %>
+        </dd>
+      </div>
+    </dl>
+  <% } else { %>
+    <p class="aviso aviso-error">
+      <%= clima.mensaje %> Podés consultar igual la reserva en su ficha.
+    </p>
+  <% } %>
+
+  <p class="acciones">
+    <a class="boton boton-secundario" href="/reservas">Ver reservas</a>
+  </p>
+</section>
